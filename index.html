@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ella Happy View | Luxury A-Frame Cabana & Hillside Stay in Ella, Sri Lanka</title>
+    <meta name="description" content="Wake up above the clouds at Ella Happy View in Kithalella, Ella. Luxury double-story A-Frame cabana and hillside rooms with mountain views, lush greenery, and serene comfort.">
+    <meta name="ehv-api-base" content="api">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/tailwind.css">
+
+    <style>
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .animate-slow-zoom {
+            animation: slowZoom 18s ease-in-out infinite alternate;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass {
+            background: rgba(15, 36, 29, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .hero-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 22, 18, 0.45) 0%,
+                rgba(10, 22, 18, 0.35) 55%,
+                rgba(15, 36, 29, 0.88) 100%
+            );
+        }
+
+        :root {
+            --page-cream: #f5f2e9;
+            --page-ink: #17251f;
+            --page-forest: #11271f;
+            --page-muted: #69756e;
+            --page-gold: #c9a96a;
+            --page-line: rgba(23, 37, 31, 0.12);
+        }
+
+        html {
+            scroll-padding-top: 88px;
+        }
+
+        body {
+            background: var(--page-cream);
+            color: var(--page-ink);
+            font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        }
+
+        ::selection {
+            background: var(--page-gold);
+            color: var(--page-forest);
+        }
+
+        #navbar {
+            padding: 18px 5vw;
+            background: linear-gradient(180deg, rgba(10, 23, 18, 0.68), transparent);
+        }
+
+        #navbar.glass {
+            background: rgba(15, 34, 27, 0.94);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 35px rgba(8, 20, 15, 0.16);
+        }
+
+        #navbar > div:first-child {
+            max-width: 1360px;
+        }
+
+        #navbar .hidden.md\:flex {
+            gap: clamp(14px, 1.7vw, 22px);
+        }
+
+        #navbar .hidden.md\:flex > a:last-child {
+            white-space: nowrap;
+            padding-left: 22px;
+            padding-right: 22px;
+        }
+
+        #navbar > div > a:first-child {
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        #navbar > div > a:first-child i {
+            color: var(--page-gold);
+        }
+
+        #navbar > div > a:first-child span {
+            font-size: 1.15rem;
+            letter-spacing: 0.13em;
+            white-space: nowrap;
+        }
+
+        #navbar .hidden.md\:flex > a:not(:last-child) {
+            transition: color 180ms ease;
+        }
+
+        #navbar .hidden.md\:flex > a:not(:last-child):hover,
+        #mobileMenu a:hover {
+            color: #e4c98f;
+        }
+
+        .mobile-currency-controls {
+            display: none;
+            align-items: center;
+            gap: 3px;
+            padding: 3px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.28);
+        }
+
+        .mobile-currency-option {
+            padding: 6px 8px;
+            border-radius: 999px;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .mobile-currency-option.is-active {
+            background: var(--page-gold);
+            color: var(--page-forest);
+        }
+
+        .hero-section {
+            height: min(920px, 100svh);
+            min-height: 680px;
+            justify-content: flex-start;
+            background: var(--page-forest);
+        }
+
+        .hero-section > div:first-child img {
+            filter: saturate(0.82);
+            animation-duration: 28s;
+        }
+
+        .hero-overlay {
+            background:
+                linear-gradient(90deg, rgba(8, 22, 16, 0.82) 0%, rgba(8, 22, 16, 0.48) 52%, rgba(8, 22, 16, 0.08) 100%),
+                linear-gradient(0deg, rgba(8, 22, 16, 0.45), transparent 38%);
+        }
+
+        .hero-content {
+            width: min(1240px, calc(100% - 12vw));
+            max-width: 1240px;
+            margin: 70px auto 0;
+            text-align: left;
+            animation: heroRise 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+        }
+
+        .hero-content > span:first-child {
+            border: 0;
+            border-left: 2px solid var(--page-gold);
+            border-radius: 0;
+            padding: 3px 0 3px 13px;
+            color: #ead9b5;
+            letter-spacing: 0.22em;
+        }
+
+        .hero-content h1 {
+            max-width: 850px;
+            margin: 14px 0 22px;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            line-height: 0.98;
+            letter-spacing: -0.035em;
+            text-wrap: balance;
+        }
+
+        .hero-content h1 span {
+            color: #d6bd88;
+        }
+
+        .hero-content > p {
+            max-width: 590px;
+            margin: 0 0 32px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: clamp(1rem, 1.4vw, 1.15rem);
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            justify-content: flex-start;
+        }
+
+        .hero-actions a,
+        #gallery .plan-cta a,
+        #bookingForm button[type="submit"] {
+            border-radius: 999px;
+            min-height: 52px;
+            padding: 15px 28px;
+            letter-spacing: 0.1em;
+            transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+        }
+
+        .hero-actions a:first-child:hover,
+        #gallery .plan-cta a:hover,
+        #bookingForm button[type="submit"]:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(201, 169, 106, 0.24);
+        }
+
+        .hero-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 26px;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .hero-highlights span {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .hero-highlights i {
+            color: var(--page-gold);
+        }
+
+        .hero-scroll {
+            left: 5vw;
+            bottom: 34px;
+            transform: none;
+            animation: none;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .hero-scroll i {
+            margin-left: 8px;
+            color: var(--page-gold);
+        }
+
+        @keyframes heroRise {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .light-animated-bg {
+            background: var(--page-cream);
+            animation: none;
+        }
+
+        #about,
+        #gallery {
+            padding-top: clamp(76px, 9vw, 126px);
+            padding-bottom: clamp(76px, 9vw, 126px);
+        }
+
+        #gallery .max-w-7xl {
+            max-width: 1280px;
+        }
+
+        #about {
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(ellipse at 92% 10%, rgba(201, 169, 106, 0.12), transparent 30%),
+            var(--page-cream);
+        }
+
+        #about .about-shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1280px;
+        }
+
+        .about-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        align-items: center;
+        gap: clamp(48px, 7vw, 104px);
+        }
+
+        .about-visual {
+        position: relative;
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+        }
+
+        .about-photo-primary {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border-radius: 0;
+        background: #d7d4c7;
+        box-shadow: 0 28px 70px rgba(23, 37, 31, 0.16);
+        }
+
+        .about-photo-primary img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        }
+
+        .about-photo-primary img {
+        filter: saturate(0.82);
+        }
+
+        .about-image-caption {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 70px 28px 26px;
+        background: linear-gradient(0deg, rgba(10, 25, 19, 0.78), transparent);
+        color: white;
+        }
+
+        .about-image-caption span {
+        color: #e4c98f;
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        }
+
+        .about-image-caption p {
+        margin-top: 6px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.65rem;
+        line-height: 1.05;
+        }
+
+        .about-location {
+        position: absolute;
+        top: 36px;
+        right: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 17px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        background: rgba(17, 39, 31, 0.94);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        box-shadow: 0 12px 30px rgba(10, 25, 19, 0.2);
+        }
+
+        .about-location i {
+        color: var(--page-gold);
+        }
+
+        .about-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #9c7d43;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        }
+
+        .about-eyebrow::after {
+        width: 48px;
+        height: 1px;
+        background: var(--page-gold);
+        content: "";
+        }
+
+        .about-story-copy h2 {
+        margin: 18px 0 20px;
+        color: var(--page-forest);
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(3.2rem, 5.4vw, 5.1rem);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 0.98;
+        text-wrap: balance;
+        }
+
+        .about-story-copy h2 em {
+        color: #a8864c;
+        font-weight: 500;
+        }
+
+        .about-story-copy > p {
+        max-width: 590px;
+        color: var(--page-muted);
+        font-size: 0.96rem;
+        line-height: 1.9;
+        }
+
+        .about-feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 24px;
+        margin-top: 30px;
+        }
+
+        .about-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        min-width: 0;
+        }
+
+        .about-feature-icon {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        place-items: center;
+        border: 1px solid rgba(156, 125, 67, 0.2);
+        border-radius: 13px;
+        background: rgba(201, 169, 106, 0.12);
+        color: #80653b;
+        }
+
+        .about-feature h3 {
+        color: var(--page-forest);
+        font-size: 0.8rem;
+        font-weight: 700;
+        }
+
+        .about-feature p {
+        margin-top: 3px;
+        color: var(--page-muted);
+        font-size: 0.68rem;
+        line-height: 1.55;
+        }
+
+        .about-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 32px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid rgba(156, 125, 67, 0.5);
+        color: var(--page-forest);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        transition: gap 180ms ease, color 180ms ease;
+        }
+
+        .about-link:hover {
+        gap: 18px;
+        color: #9c7d43;
+        }
+
+        .about-highlights {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 76px;
+        padding-top: 28px;
+        border-top: 1px solid var(--page-line);
+        }
+
+        .about-highlight {
+        display: flex;
+        gap: 18px;
+        padding: 8px 30px;
+        border-right: 1px solid var(--page-line);
+        }
+
+        .about-highlight:first-child {
+        padding-left: 0;
+        }
+
+        .about-highlight:last-child {
+        padding-right: 0;
+        border-right: 0;
+        }
+
+        .about-highlight-index {
+        color: #a8864c;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.55rem;
+        line-height: 1;
+        }
+
+        .about-highlight-label {
+        color: #9c7d43;
+        font-size: 0.61rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        }
+
+        .about-highlight h3 {
+        margin-top: 5px;
+        color: var(--page-forest);
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.4rem;
+        line-height: 1.05;
+        }
+
+        .about-highlight p:last-child {
+        margin-top: 5px;
+        color: var(--page-muted);
+        font-size: 0.7rem;
+        line-height: 1.6;
+        }
+
+        #gallery .reveal > span {
+            color: #9c7d43;
+        }
+
+        #cabanas {
+            background:
+                radial-gradient(ellipse at 85% 0%, rgba(73, 100, 79, 0.2), transparent 42%),
+                var(--page-forest);
+        }
+
+        #cabanas .max-w-7xl {
+            max-width: 1280px;
+        }
+
+        #cabanas .reveal > p {
+            color: rgba(255, 255, 255, 0.66);
+        }
+
+        .room-card {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.045);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.12);
+            transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+        }
+
+        .room-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201, 169, 106, 0.55);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+        }
+
+        .room-card.selected-neon {
+            border: 1px solid var(--page-gold) !important;
+            box-shadow: 0 0 0 3px rgba(201, 169, 106, 0.12), 0 22px 44px rgba(0, 0, 0, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .room-card > div:first-child > div:first-child {
+            height: 280px;
+        }
+
+        .room-card img {
+            transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        }
+
+        .room-card:hover img {
+            transform: scale(1.045);
+        }
+
+        .room-card h3 {
+            line-height: 1.15;
+        }
+
+        .room-card button {
+            border-radius: 999px;
+            letter-spacing: 0.11em;
+            padding-top: 14px;
+            padding-bottom: 14px;
+        }
+
+        #gallery .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-auto-rows: 220px;
+            gap: 18px;
+        }
+
+        #gallery .gallery-card {
+            min-width: 0;
+            border: 1px solid rgba(23, 37, 31, 0.09);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(23, 37, 31, 0.08);
+            cursor: zoom-in;
+            transition: transform 220ms ease, box-shadow 220ms ease;
+        }
+
+        #gallery .gallery-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 38px rgba(23, 37, 31, 0.14);
+        }
+
+        #gallery .gallery-card:focus-visible {
+            outline: 3px solid var(--page-gold);
+            outline-offset: 4px;
+        }
+
+        #gallery .gallery-card:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        #gallery .gallery-card img {
+            height: calc(100% - 78px);
+            min-height: 145px;
+            transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        }
+
+        #gallery .gallery-card:first-child img {
+            height: calc(100% - 88px);
+        }
+
+        #gallery .gallery-card:hover img {
+            transform: scale(1.045);
+        }
+
+        #gallery .gallery-card > div {
+            padding: 14px 16px;
+        }
+
+        .gallery-lightbox {
+            width: min(92vw, 1040px);
+            max-width: none;
+            max-height: 90vh;
+            margin: auto;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 20px;
+            background: #10251e;
+            color: white;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+        }
+
+        .gallery-lightbox[open] {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr) auto;
+        }
+
+        .gallery-lightbox::backdrop {
+            background: rgba(5, 15, 11, 0.84);
+            backdrop-filter: blur(5px);
+        }
+
+        .gallery-lightbox > img {
+            display: block;
+            width: 100%;
+            height: min(72vh, 720px);
+            object-fit: contain;
+            background: #081610;
+        }
+
+        .gallery-lightbox-copy {
+            padding: 18px 24px 22px;
+        }
+
+        .gallery-lightbox-copy h3 {
+            color: #e4c98f;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.6rem;
+        }
+
+        .gallery-lightbox-copy p {
+            margin-top: 4px;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 0.88rem;
+        }
+
+        .gallery-lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 50%;
+            background: rgba(8, 22, 16, 0.82);
+            color: white;
+            cursor: pointer;
+        }
+
+        #reviews {
+            background:
+                radial-gradient(ellipse at 92% 8%, rgba(201, 169, 106, 0.12), transparent 30%),
+                var(--page-cream);
+        }
+
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+            align-items: start;
+            gap: 24px;
+        }
+
+        .reviews-panel,
+        .feedback-panel {
+            min-width: 0;
+            padding: clamp(20px, 3vw, 32px);
+            border: 1px solid rgba(23, 37, 31, 0.09);
+            border-radius: 24px;
+            background: #fffefa;
+            box-shadow: 0 16px 40px rgba(23, 37, 31, 0.07);
+        }
+
+        .reviews-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            background: #f3f0e7;
+        }
+
+        .reviews-average {
+            color: var(--page-forest);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .reviews-stars {
+            color: #aa8545;
+            font-size: 0.9rem;
+            letter-spacing: 0.12em;
+        }
+
+        .reviews-count {
+            color: var(--page-muted);
+            font-size: 0.75rem;
+        }
+
+        .reviews-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .review-card {
+            min-width: 0;
+            padding: 18px;
+            border: 1px solid rgba(23, 37, 31, 0.08);
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        .review-card-name {
+            margin-top: 8px;
+            color: var(--page-forest);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .review-card-text {
+            margin-top: 8px;
+            color: var(--page-muted);
+            font-size: 0.84rem;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .reviews-empty,
+        .reviews-error {
+            grid-column: 1 / -1;
+            padding: 22px;
+            border: 1px dashed rgba(23, 37, 31, 0.18);
+            border-radius: 16px;
+            color: var(--page-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .feedback-panel {
+            background: var(--page-forest);
+            color: #fff;
+        }
+
+        .feedback-eyebrow {
+            color: #e4c98f;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .feedback-panel h3 {
+            margin-top: 7px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 2rem;
+            line-height: 1.1;
+        }
+
+        .feedback-panel > p {
+            margin-top: 8px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .feedback-form {
+            display: grid;
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .feedback-form label,
+        .feedback-rating legend {
+            display: block;
+            margin-bottom: 7px;
+            color: #e9d8ae;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .feedback-form input:not([type="radio"]),
+        .feedback-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            outline: none;
+            background: rgba(0, 0, 0, 0.2);
+            color: #fff;
+            font: inherit;
+            font-size: 0.88rem;
+        }
+
+        .feedback-rating {
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .feedback-rating legend {
+            padding: 0;
+        }
+
+        .rating-picker {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating-picker input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .rating-picker label {
+            display: inline-block;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.38);
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: color 160ms ease;
+        }
+
+        .rating-picker label.is-active {
+            color: var(--page-gold);
+        }
+
+        .rating-picker input:focus-visible + label {
+            outline: 2px solid #e4c98f;
+            outline-offset: 4px;
+            border-radius: 3px;
+        }
+
+        .rating-selection {
+            min-height: 1.2em;
+            margin-top: 6px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.76rem;
+        }
+
+        .feedback-form input:not([type="radio"]):focus,
+        .feedback-form textarea:focus {
+            border-color: var(--page-gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 106, 0.16);
+        }
+
+        .feedback-form textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .feedback-submit {
+            min-height: 48px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--page-gold);
+            color: var(--page-forest);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 180ms ease, transform 180ms ease;
+        }
+
+        .feedback-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: #e4c98f;
+        }
+
+        .feedback-submit:disabled {
+            cursor: wait;
+            opacity: 0.65;
+        }
+
+        .feedback-status {
+            min-height: 1.3em;
+            color: #e9d8ae;
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .feedback-status.is-error {
+            color: #ffc0b8;
+        }
+
+        #gallery .plan-cta {
+            border-radius: 22px;
+            background: #e9e4d7;
+            color: var(--page-ink);
+            box-shadow: none;
+        }
+
+        #gallery .plan-cta p {
+            color: var(--page-muted);
+        }
+
+        #gallery .plan-cta a {
+            background: var(--page-forest);
+            color: #fff;
+        }
+
+        #book {
+            background:
+                radial-gradient(ellipse at 10% 12%, rgba(201, 169, 106, 0.17), transparent 34%),
+                linear-gradient(135deg, #eee9dc, #e5e2d7);
+        }
+
+        #book > div {
+            border-radius: 26px;
+            border: 1px solid rgba(23, 37, 31, 0.08);
+            background: #fffefa;
+            color: var(--page-ink);
+            box-shadow: 0 24px 70px rgba(23, 37, 31, 0.12);
+        }
+
+        #book .text-gray-300 {
+            color: var(--page-muted);
+        }
+
+        #bookingForm label {
+            color: #59665f;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+        }
+
+        #bookingForm input,
+        #bookingForm select,
+        #bookingForm textarea {
+            border: 1px solid rgba(23, 37, 31, 0.15);
+            border-radius: 12px;
+            background: #f8f7f2;
+            color: var(--page-ink);
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        #bookingForm input:focus,
+        #bookingForm select:focus,
+        #bookingForm textarea:focus {
+            border-color: #b5965b;
+            box-shadow: 0 0 0 3px rgba(201, 169, 106, 0.16);
+        }
+
+        #bookingForm .booking-summary {
+            border: 1px solid var(--page-line);
+            border-radius: 16px;
+            background: #f7f5ef;
+        }
+
+        #estimatedTotal {
+            color: #8d6e36;
+        }
+
+        #bookingForm button[type="submit"] {
+            background: #b89554;
+            color: #fff;
+        }
+
+        #bookingForm button[type="submit"]:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        #bookingResult {
+            border-radius: 8px;
+            line-height: 1.75;
+        }
+
+        #bookingResult.booking-result-success {
+            border: 1px solid rgba(157, 128, 72, 0.45);
+            background: #fffefa;
+            color: var(--page-ink);
+            box-shadow: 0 14px 34px rgba(23, 37, 31, 0.07);
+            animation: resultReveal 420ms ease-out both;
+        }
+
+        .booking-result-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .booking-result-heading > i {
+            margin-top: 3px;
+            color: #43835c;
+            font-size: 1.25rem;
+        }
+
+        .booking-result-heading h3 {
+            color: var(--page-forest);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .booking-result-heading p {
+            margin-top: 3px;
+            color: var(--page-muted);
+            font-size: 0.84rem;
+        }
+
+        .booking-result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .booking-result-grid > div {
+            min-width: 0;
+            padding: 12px 14px;
+            border: 1px solid rgba(23, 37, 31, 0.08);
+            border-radius: 7px;
+            background: #f7f5ef;
+        }
+
+        .booking-result-grid > .booking-full-width {
+            grid-column: 1 / -1;
+        }
+
+        .booking-result-grid span {
+            display: block;
+            color: #8a6a32;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .booking-result-grid strong {
+            display: block;
+            margin-top: 4px;
+            overflow-wrap: anywhere;
+            color: var(--page-ink);
+            font-size: 0.87rem;
+        }
+
+        .booking-result-grid .booking-reference strong {
+            color: #8d6e36;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+        }
+
+        .booking-result-grid .booking-total strong {
+            color: #8d6e36;
+            font-size: 1rem;
+        }
+
+        .booking-result-grid .booking-status strong {
+            color: #315f40;
+        }
+
+        .booking-email-feedback {
+            margin-top: 14px;
+            padding: 11px 13px;
+            border-radius: 7px;
+            background: #edf4ee;
+            color: #315f40;
+            font-size: 0.82rem;
+        }
+
+        .booking-email-feedback.email-warning {
+            background: #fbf2df;
+            color: #79551c;
+        }
+
+        .booking-email-feedback.email-info {
+            background: #f0f1ed;
+            color: #59665f;
+        }
+
+        @keyframes resultReveal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #roomsContainer .room-card:nth-child(2) {
+            transition-delay: 80ms;
+        }
+
+        #roomsContainer .room-card:nth-child(3) {
+            transition-delay: 160ms;
+        }
+
+        #location {
+            background: #10251e;
+        }
+
+        #location .footer-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        #location .footer-details > div {
+            width: 100%;
+        }
+
+        #location .footer-contact p {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #location .footer-quick-links {
+            justify-content: center;
+        }
+
+        #location .footer-map {
+            min-width: 0;
+        }
+
+        .reveal {
+            opacity: 1;
+            transform: none;
+            transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        }
+
+        .motion-ready .reveal:not(.active) {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        @media (max-width: 900px) {
+            .hero-section {
+                height: min(860px, 100svh);
+                min-height: 640px;
+            }
+
+            .hero-content {
+                width: min(100% - 48px, 720px);
+            }
+
+            .about-layout {
+                grid-template-columns: 1fr;
+                gap: 54px;
+            }
+
+            .about-visual {
+                width: min(100%, 700px);
+                min-height: 0;
+                margin-inline: auto;
+            }
+
+            .about-story-copy {
+                max-width: 760px;
+            }
+
+            .about-highlights {
+                margin-top: 60px;
+            }
+
+            .reviews-layout {
+                grid-template-columns: 1fr;
+            }
+
+            #gallery .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-auto-rows: 230px;
+            }
+
+            #gallery .gallery-card:first-child {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #navbar {
+                padding: 14px 18px;
+            }
+
+            #navbar > div > a:first-child span {
+                font-size: 0.92rem;
+                letter-spacing: 0.1em;
+            }
+
+            .hero-section {
+                height: 88svh;
+                min-height: 620px;
+            }
+
+            .hero-overlay {
+                background:
+                    linear-gradient(90deg, rgba(8, 22, 16, 0.76), rgba(8, 22, 16, 0.22)),
+                    linear-gradient(0deg, rgba(8, 22, 16, 0.54), transparent 60%);
+            }
+
+            .hero-content {
+                width: calc(100% - 40px);
+                margin-top: 48px;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(3.2rem, 14vw, 5rem);
+            }
+
+            .hero-content > p {
+                font-size: 0.96rem;
+                line-height: 1.75;
+            }
+
+            .hero-actions a {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-highlights {
+                gap: 11px 16px;
+                margin-top: 26px;
+                font-size: 0.62rem;
+            }
+
+            .hero-scroll {
+                left: 20px;
+                bottom: 22px;
+            }
+
+            .reviews-list {
+                grid-template-columns: 1fr;
+            }
+
+            .about-location {
+                top: 14px;
+                right: 14px;
+                z-index: 1;
+                padding: 9px 12px;
+                font-size: 0.62rem;
+            }
+
+            .about-image-caption {
+                padding: 72px 20px 22px;
+            }
+
+            .about-image-caption p {
+                font-size: clamp(1.35rem, 6.5vw, 1.75rem);
+            }
+
+            .about-story-copy h2 {
+                font-size: clamp(3rem, 13vw, 4rem);
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+                margin-top: 48px;
+                padding-top: 4px;
+            }
+
+            .about-highlight,
+            .about-highlight:first-child,
+            .about-highlight:last-child {
+                padding: 20px 0;
+                border-right: 0;
+                border-bottom: 1px solid var(--page-line);
+            }
+
+            .about-highlight:last-child {
+                border-bottom: 0;
+            }
+
+            #gallery .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 300px;
+                gap: 14px;
+            }
+
+            #gallery .gallery-card:first-child {
+                grid-column: auto;
+                grid-row: auto;
+            }
+
+            #gallery .gallery-card img,
+            #gallery .gallery-card:first-child img {
+                height: calc(100% - 78px);
+            }
+
+            #book > div {
+                padding: 28px 20px;
+            }
+
+            #bookingForm .booking-summary {
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            #bookingForm button[type="submit"] {
+                width: 100%;
+            }
+
+            .booking-result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .about-feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            #navbar {
+                padding: 10px clamp(18px, 4vw, 42px) 9px;
+            }
+
+            #navbar > div:first-child {
+                padding-bottom: 10px;
+            }
+
+            #navbar .hidden.md\:flex {
+                display: none !important;
+            }
+
+            .mobile-currency-controls {
+                display: flex;
+            }
+
+            #mobileMenu {
+                display: flex !important;
+                width: 100%;
+                justify-content: space-between;
+                gap: 16px;
+                margin: 0 auto;
+                padding: 11px 1px 2px;
+                overflow-x: auto;
+                border: 0;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: 0;
+                background: transparent;
+                color: rgba(255, 255, 255, 0.9);
+                text-align: center;
+                scrollbar-width: none;
+            }
+
+            #mobileMenu::-webkit-scrollbar {
+                display: none;
+            }
+
+            #mobileMenu > a {
+                flex: 0 0 auto;
+                padding: 4px 0;
+                white-space: nowrap;
+                font-size: clamp(0.65rem, 0.95vw, 0.82rem);
+            }
+
+            #mobileMenu > a:last-child {
+                padding: 8px 15px;
+                border-radius: 999px;
+                background: var(--page-gold);
+                color: var(--page-forest);
+                font-weight: 700;
+            }
+
+            #mobileMenu > a:last-child:hover {
+                color: var(--page-forest);
+                background: #e4c98f;
+            }
+        }
+
+        @media (max-width: 460px) {
+            #navbar {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            #navbar > div > a:first-child span {
+                font-size: 0.82rem;
+                letter-spacing: 0.07em;
+            }
+
+            #mobileMenu {
+                justify-content: flex-start;
+                gap: 14px;
+            }
+
+            #mobileMenu > a {
+                font-size: 0.64rem;
+            }
+
+            #mobileMenu > a:last-child {
+                padding: 7px 11px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            #mobileMenu,
+            .mobile-currency-controls {
+                display: none !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-gray-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 lg:px-16">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <i class="fa-solid fa-mountain-sun text-gold text-2xl"></i>
+                <span class="font-serif text-2xl lg:text-3xl font-bold tracking-wider text-white">ELLA HAPPY VIEW</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/90">
+                <a href="#about" class="hover:text-gold transition">About</a>
+                <a href="#cabanas" class="hover:text-gold transition">Rates &amp; Rooms</a>
+                <a href="#gallery" class="hover:text-gold transition">Gallery</a>
+                <a href="#location" class="hover:text-gold transition">Location</a>
+
+                <div class="flex items-center bg-black/40 rounded-full p-1 border border-white/15 text-xs">
+                    <button type="button" onclick="setCurrency('LKR')" id="btn-lkr" class="px-3 py-1 rounded-full bg-gold text-forest font-bold transition">LKR</button>
+                    <button type="button" onclick="setCurrency('USD')" id="btn-usd" class="px-3 py-1 rounded-full text-white hover:text-gold transition">USD</button>
+                </div>
+
+                <a href="#book" class="bg-gold text-forest px-6 py-2.5 rounded-full font-semibold hover:bg-goldLight transition shadow-lg shadow-gold/20">
+                    Book Now
+                </a>
+            </div>
+
+            <div id="mobileCurrencyControls" class="mobile-currency-controls" aria-label="Currency">
+                <button type="button" id="btn-lkr-mobile" class="mobile-currency-option is-active" onclick="setCurrency('LKR')">LKR</button>
+                <button type="button" id="btn-usd-mobile" class="mobile-currency-option" onclick="setCurrency('USD')">USD</button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-section-nav" aria-label="Main sections">
+            <a href="#about" class="hover:text-gold">About</a>
+            <a href="#cabanas" class="hover:text-gold">Rates &amp; Rooms</a>
+            <a href="#gallery" class="hover:text-gold">Gallery</a>
+            <a href="#book" class="hover:text-gold">Book Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section relative h-screen flex items-center justify-center overflow-hidden bg-forest">
+        <div class="absolute inset-0 z-0">
+            <img
+                src="hero-tea-view.jpeg"
+                alt="Breakfast veranda overlooking Ella's tea fields and railway"
+                class="w-full h-full object-cover object-center animate-slow-zoom opacity-100"
+            >
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="hero-content relative z-10 px-6 max-w-4xl mx-auto mt-16">
+            <span class="inline-block py-1 px-4 rounded-full border border-gold/50 text-goldLight text-xs uppercase tracking-[0.25em] mb-4">
+                A hillside hideaway &bull; Kithalella, Ella
+            </span>
+            <h1 id="heroTitle" class="font-serif text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+                Wake Up Above the <span class="italic text-gold">Clouds</span>
+            </h1>
+            <p class="text-gray-200 text-base md:text-lg max-w-2xl mx-auto mb-10 font-light">
+                Slow mornings, thoughtful comfort and sweeping views of Sri Lanka&apos;s central highlands. Make Ella Happy View your place to pause.
+            </p>
+            <div class="hero-actions flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#book" class="bg-gold text-forest px-8 py-4 rounded-full font-semibold text-sm uppercase tracking-wider hover:bg-goldLight transition shadow-xl">
+                    Book Your Stay
+                </a>
+                <a href="#cabanas" class="glass text-white px-8 py-4 rounded-full font-semibold text-sm uppercase tracking-wider hover:bg-white/20 transition">
+                    Discover the Stay
+                </a>
+            </div>
+            <div class="hero-highlights" aria-label="Stay highlights">
+                <span><i class="fa-solid fa-mountain-sun"></i> Highland views</span>
+                <span><i class="fa-solid fa-house-chimney"></i> Characterful stays</span>
+                <span><i class="fa-solid fa-calendar-check"></i> Direct reservations</span>
+            </div>
+        </div>
+
+        <a href="#about" class="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 hover:text-gold z-10" aria-label="Scroll to explore">
+            Explore <i class="fa-solid fa-arrow-down-long"></i>
+        </a>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-24 px-6 lg:px-16">
+        <div class="about-shell mx-auto">
+            <div class="about-layout">
+                <div class="about-visual reveal">
+                    <div class="about-photo-primary">
+                        <img src="about-hillside-flowers.jpeg" alt="Flower garden and mountain views in Ella" loading="lazy" decoding="async">
+                        <div class="about-image-caption">
+                            <span>A hillside hideaway</span>
+                            <p>Room to breathe.<br>Space to slow down.</p>
+                        </div>
+                    </div>
+                    <div class="about-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kithalella · Ella</div>
+                </div>
+
+                <div class="about-story-copy reveal">
+                    <div class="about-eyebrow">The Ella Happy View story</div>
+                    <h2>Find your quiet place <em>above Ella.</em></h2>
+                    <p>
+                        Located at <strong>Sandamali, Kithalella, Ella</strong>, Ella Happy View brings together hillside scenery, comfortable rooms, fresh mountain air, and warm hospitality—a relaxed base for couples, families, and travelers exploring Ella.
+                    </p>
+
+                    <div class="about-feature-grid" aria-label="Stay amenities">
+                        <article class="about-feature">
+                            <span class="about-feature-icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span>
+                            <div><h3>Scenic breakfast</h3><p>Served overlooking the valley</p></div>
+                        </article>
+                        <article class="about-feature">
+                            <span class="about-feature-icon"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span>
+                            <div><h3>Free Wi-Fi</h3><p>Stay connected in the hills</p></div>
+                        </article>
+                        <article class="about-feature">
+                            <span class="about-feature-icon"><i class="fa-solid fa-car" aria-hidden="true"></i></span>
+                            <div><h3>Free parking</h3><p>Convenient on-site parking</p></div>
+                        </article>
+                        <article class="about-feature">
+                            <span class="about-feature-icon"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></span>
+                            <div><h3>Hillside balcony</h3><p>Sunrise and mist views</p></div>
+                        </article>
+                    </div>
+
+                    <a href="#cabanas" class="about-link">Explore the stays <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div class="about-highlights reveal" aria-label="What makes this stay special">
+                <article class="about-highlight">
+                    <span class="about-highlight-index">01</span>
+                    <div>
+                        <p class="about-highlight-label">The setting</p>
+                        <h3>Kithalella Hills</h3>
+                        <p>Quiet mountain surroundings near scenic train routes and misty peaks.</p>
+                    </div>
+                </article>
+                <article class="about-highlight">
+                    <span class="about-highlight-index">02</span>
+                    <div>
+                        <p class="about-highlight-label">Made for</p>
+                        <h3>Couples &amp; explorers</h3>
+                        <p>Cozy interiors, private balconies, and calm mornings above the clouds.</p>
+                    </div>
+                </article>
+                <article class="about-highlight">
+                    <span class="about-highlight-index">03</span>
+                    <div>
+                        <p class="about-highlight-label">Book direct</p>
+                        <h3>Simple &amp; transparent</h3>
+                        <p>Clear LKR and USD nightly rates with direct reservation tracking.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cabanas & Rooms Section -->
+    <section id="cabanas" class="py-24 bg-forest text-white px-6 lg:px-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-gold text-sm uppercase tracking-widest font-semibold">Accommodations</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mt-2">Cabanas &amp; Rooms</h2>
+                <p class="text-gray-300 mt-3 text-sm md:text-base">Find the setting that feels right, then check availability for your dates.</p>
+            </div>
+
+            <div id="roomsContainer" class="grid md:grid-cols-3 gap-8">
+                <!-- Populated dynamically via API with fallback -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="light-animated-bg py-24 px-6 lg:px-16">
+        <div class="relative z-10 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-gold text-sm uppercase tracking-widest font-semibold">Visual Tour</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-forest mt-2">Moments at Ella Happy View</h2>
+                <p class="text-gray-600 text-sm md:text-base mt-3">Golden sunrises, scenic breakfasts, framed valley views, and peaceful stays in Kithalella.</p>
+            </div>
+
+            <div class="gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 reveal">
+                <div class="gallery-card group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden shadow-md border border-forest/10">
+                    <img src="gallery-ella-train.jpeg" alt="Train passing through Ella's tea fields and flowering garden" loading="lazy" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-4">
+                        <p class="font-serif text-xl font-bold text-forest">Ella Railway &amp; Tea Gardens</p>
+                        <p class="text-xs text-gray-500 mt-0.5">A scenic train crossing the hillside tea fields</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden shadow-md border border-forest/10">
+                    <img src="mountain-window.jpeg" alt="Mountain View" loading="lazy" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-4">
+                        <p class="font-serif text-xl font-bold text-forest">Framed Valley View</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Lush highland peaks right from the stay</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden shadow-md border border-forest/10">
+                    <img src="gallery-flower-railway.jpeg" alt="Colorful flowers framing the railway and Ella hills" loading="lazy" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-4">
+                        <p class="font-serif text-xl font-bold text-forest">Flowers by the Railway</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Colorful blooms above Ella's scenic train route</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden shadow-md border border-forest/10">
+                    <img src="sunrise.jpeg" alt="Ella Sunrise" loading="lazy" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="p-4">
+                        <p class="font-serif text-xl font-bold text-forest">Morning Mist &amp; Sun</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Crisp highland air across the valley</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden shadow-md border border-forest/10">
+                    <img src="breakfast-view.jpeg" alt="Breakfast Overlooking Ella Mountains" loading="lazy" class="w-full h-72 object-cover object-[88%_center] group-hover:scale-105 transition duration-500">
+                    <div class="p-4">
+                        <p class="font-serif text-xl font-bold text-forest">Breakfast with a View</p>
+                        <p class="text-xs text-gray-500 mt-0.5">Fresh morning spread facing the hills</p>
+                    </div>
+                </div>
+            </div>
+
+            <dialog id="galleryLightbox" class="gallery-lightbox" aria-labelledby="galleryLightboxTitle" aria-describedby="galleryLightboxDescription">
+                <button type="button" id="galleryLightboxClose" class="gallery-lightbox-close" aria-label="Close image preview">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+                <img id="galleryLightboxImage" src="" alt="">
+                <div class="gallery-lightbox-copy">
+                    <h3 id="galleryLightboxTitle"></h3>
+                    <p id="galleryLightboxDescription"></p>
+                </div>
+            </dialog>
+
+            <div class="plan-cta mt-14 bg-forest text-white rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl reveal">
+                <div>
+                    <span class="text-gold text-xs uppercase tracking-widest font-semibold">Plan Your Trip</span>
+                    <h3 class="font-serif text-3xl font-bold mt-1">Ready to wake up above the Ella clouds?</h3>
+                    <p class="text-gray-300 text-sm mt-1">Pick your preferred dates and room to check your estimated stay total.</p>
+                </div>
+                <a href="#book" class="bg-gold text-forest px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition shrink-0">
+                    Reserve Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guest Reviews and Feedback -->
+    <section id="reviews" class="py-24 px-6 lg:px-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-gold text-sm uppercase tracking-widest font-semibold">Guestbook</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-forest mt-2">Guest Reviews &amp; Feedback</h2>
+                <p class="text-gray-600 text-sm md:text-base mt-3">Read guest experiences and share your feedback about a stay at Ella Happy View.</p>
+            </div>
+
+            <div class="reviews-layout">
+                <section class="reviews-panel reveal" aria-labelledby="guestReviewsTitle">
+                    <div class="reviews-summary">
+                        <div>
+                            <p id="guestReviewsTitle" class="text-xs uppercase tracking-widest font-semibold text-gray-600">Guest rating</p>
+                            <p class="reviews-count mt-2"><span id="reviewsCount">Loading reviews...</span></p>
+                        </div>
+                        <div class="text-right">
+                            <span id="reviewsAverage" class="reviews-average">—</span>
+                            <span class="text-sm text-gray-500"> / 5</span>
+                            <p id="reviewsSummaryStars" class="reviews-stars mt-1" aria-hidden="true">☆☆☆☆☆</p>
+                        </div>
+                    </div>
+                    <div id="reviewsList" class="reviews-list" aria-live="polite" aria-busy="true">
+                        <p class="reviews-empty">Loading customer reviews...</p>
+                    </div>
+                </section>
+
+                <div class="feedback-panel reveal">
+                    <span class="feedback-eyebrow">Share your experience</span>
+                    <h3>Leave your feedback</h3>
+                    <p>Your review will be visible to everyone after you submit it. Please don't include private information.</p>
+
+                    <form id="feedbackForm" class="feedback-form">
+                        <div>
+                            <label for="reviewerName">Your name</label>
+                            <input id="reviewerName" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+                        </div>
+                        <fieldset class="feedback-rating">
+                            <legend>Your rating</legend>
+                            <div class="rating-picker">
+                                <input id="reviewRating1" type="radio" name="rating" value="1" aria-label="1 star" required>
+                                <label for="reviewRating1" data-value="1" title="1 star">★</label>
+                                <input id="reviewRating2" type="radio" name="rating" value="2" aria-label="2 stars">
+                                <label for="reviewRating2" data-value="2" title="2 stars">★</label>
+                                <input id="reviewRating3" type="radio" name="rating" value="3" aria-label="3 stars">
+                                <label for="reviewRating3" data-value="3" title="3 stars">★</label>
+                                <input id="reviewRating4" type="radio" name="rating" value="4" aria-label="4 stars">
+                                <label for="reviewRating4" data-value="4" title="4 stars">★</label>
+                                <input id="reviewRating5" type="radio" name="rating" value="5" aria-label="5 stars">
+                                <label for="reviewRating5" data-value="5" title="5 stars">★</label>
+                            </div>
+                            <p id="ratingSelection" class="rating-selection" aria-live="polite">Select a star rating</p>
+                        </fieldset>
+                        <div>
+                            <label for="reviewText">Your review</label>
+                            <textarea id="reviewText" name="review" minlength="10" maxlength="1200" required></textarea>
+                        </div>
+                        <button type="submit" class="feedback-submit">Share feedback</button>
+                        <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="book" class="py-24 bg-emeraldDark text-white px-6 lg:px-16">
+        <div class="max-w-4xl mx-auto glass rounded-3xl p-8 md:p-12 shadow-2xl reveal">
+            <div class="text-center mb-10">
+                <span class="text-gold text-xs uppercase tracking-[0.2em] font-semibold">Direct Reservation</span>
+                <h2 class="font-serif text-4xl font-bold mt-2">Book Your Stay</h2>
+                <p class="text-gray-300 text-sm mt-2">Your reservation is saved directly to our booking system.</p>
+            </div>
+
+            <form id="bookingForm" class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-goldLight mb-2">Select Cabana / Room</label>
+                    <select id="roomSelect" name="room_id" required class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white focus:outline-none focus:border-gold">
+                        <option value="" class="text-gray-900">Loading rooms...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-goldLight mb-2">Guests</label>
+                    <input type="number" id="guestsInput" name="guests" min="1" max="10" value="2" required class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white focus:outline-none focus:border-gold">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-goldLight mb-2">Check-In Date</label>
+                    <input type="date" id="checkInInput" name="check_in" required class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white focus:outline-none focus:border-gold">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-goldLight mb-2">Check-Out Date</label>
+                    <input type="date" id="checkOutInput" name="check_out" required class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white focus:outline-none focus:border-gold">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-goldLight mb-2">Full Name</label>
+                    <input type="text" id="guestName" name="guest_name" placeholder="Your full name" required class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white focus:outline-none focus:border-gold">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-goldLight mb-2">Phone / WhatsApp</label>
+                    <input type="tel" id="guestPhone" name="guest_phone" placeholder="+94 7X XXX XXXX" required class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white focus:outline-none focus:border-gold">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider text-goldLight mb-2">Email (Optional)</label>
+                    <input type="email" id="guestEmail" name="guest_email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white focus:outline-none focus:border-gold">
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider text-goldLight mb-2">Special Requests / Notes</label>
+                    <textarea id="notesInput" name="notes" rows="3" placeholder="Arrival time, breakfast preference, etc." class="w-full px-4 py-3 rounded-xl bg-black/35 border border-white/15 text-white focus:outline-none focus:border-gold"></textarea>
+                </div>
+
+                <div class="booking-summary md:col-span-2 bg-black/30 rounded-2xl p-4 flex flex-wrap justify-between items-center border border-white/10">
+                    <div>
+                        <p class="text-xs text-gray-300">Estimated Total (<span id="nightsCount">0</span> nights)</p>
+                        <p id="estimatedTotal" class="font-serif text-2xl font-bold text-gold">LKR 0</p>
+                    </div>
+                    <button type="submit" id="submitBookingBtn" class="bg-gold text-forest px-8 py-3.5 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-goldLight transition">
+                        Confirm Booking
+                    </button>
+                </div>
+                <div id="availabilityStatus" class="md:col-span-2 hidden rounded-xl border px-4 py-3 text-sm" role="status" aria-live="polite"></div>
+            </form>
+
+            <div id="bookingResult" class="hidden mt-6 p-5 rounded-2xl bg-white/10 border border-gold/40 text-sm" role="status" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- Location & Footer -->
+    <footer id="location" class="bg-forest text-white pt-20 pb-10 px-6 lg:px-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto pb-14 border-b border-white/10 reveal">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="footer-details lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-gold text-xs uppercase tracking-[0.2em] font-semibold">Find Us</span>
+                        <h3 class="font-serif text-3xl font-bold text-gold mt-1">ELLA HAPPY VIEW</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mt-3">
+                            Sandamali, Kithalella, Ella, Sri Lanka.<br>
+                            Peaceful hillside escape above the Ella clouds.
+                        </p>
+                    </div>
+
+                    <div class="footer-contact space-y-2 text-sm text-gray-300">
+                        <h4 class="font-semibold text-gold uppercase text-xs tracking-wider">Contact</h4>
+                        <p><i class="fa-solid fa-phone mr-2 text-gold"></i> +94 77 123 4567</p>
+                        <p><i class="fa-solid fa-envelope mr-2 text-gold"></i> bookings@ellahappyview.lk</p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 pt-1">
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Kithalella%2C+Ella%2C+Sri+Lanka"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 bg-gold text-forest px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-goldLight transition"
+                        >
+                            <i class="fa-solid fa-location-dot"></i>
+                            Open in Google Maps
+                        </a>
+                    </div>
+
+                    <div class="pt-2">
+                        <h4 class="font-semibold text-gold uppercase text-xs tracking-wider mb-3">Quick Links</h4>
+                        <div class="footer-quick-links flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-300">
+                            <a href="#about" class="hover:text-gold transition">About</a>
+                            <a href="#cabanas" class="hover:text-gold transition">Rates &amp; Rooms</a>
+                            <a href="#gallery" class="hover:text-gold transition">Gallery</a>
+                            <a href="#book" class="hover:text-gold transition">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-map lg:col-span-7">
+                    <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-emeraldDark h-72 sm:h-80">
+                        <iframe
+                            title="OpenStreetMap location of Ella Happy View in Kithalella, Ella"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=81.035%2C6.866%2C81.052%2C6.876&layer=mapnik&marker=6.8710491%2C81.0435674"
+                            class="w-full h-full border-0"
+                            loading="eager"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-xs text-gray-400 pt-8">&copy; 2026 Ella Happy View. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const API_BASE = document.querySelector('meta[name="ehv-api-base"]')?.content || 'api';
+        const USD_RATE = 300;
+        let currentCurrency = 'LKR';
+        let roomsData = [];
+        let selectedCardId = null;
+        let revealObserver = null;
+
+        const FALLBACK_ROOMS = [
+            {
+                id: 1,
+                slug: 'signature-a-frame',
+                name: 'Signature A-Frame Cabana',
+                price_per_night: 18500,
+                max_guests: 3,
+                description: 'Double-story wooden & glass A-frame with private upper balcony overlooking Ella hills.',
+                image_path: 'cabana-exterior.jpeg'
+            },
+            {
+                id: 2,
+                slug: 'deluxe-canopy',
+                name: 'Deluxe Canopy Suite',
+                price_per_night: 14500,
+                max_guests: 2,
+                description: 'Spacious room with a draped four-poster bed, cozy sofa, and warm wooden ceiling.',
+                image_path: 'room-1.jpeg'
+            },
+            {
+                id: 3,
+                slug: 'cozy-mountain-double',
+                name: 'Cozy Mountain Double',
+                price_per_night: 11000,
+                max_guests: 2,
+                description: 'Clean, modern double room with warm ambient lighting and tranquil hillside vibes.',
+                image_path: 'cozy-mountain-double.jpeg'
+            }
+        ];
+
+        function normalizeImagePath(path) {
+            const filename = String(path || '').replace(/^images[\\/]/i, '');
+            const allowedImages = new Set([
+                'cabana-exterior.jpeg',
+                'room-1.jpeg',
+                'cozy-mountain-double.jpeg',
+                'sunrise.jpeg',
+                'mountain-window.jpeg',
+                'railway-flowers.jpeg',
+                'breakfast-view.jpeg'
+            ]);
+            return allowedImages.has(filename) ? filename : 'cabana-exterior.jpeg';
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+        }
+
+        function formatMoney(lkrAmount) {
+            const num = Number(lkrAmount) || 0;
+            if (currentCurrency === 'USD') {
+                return '$' + (num / USD_RATE).toFixed(0);
+            }
+            return 'LKR ' + num.toLocaleString();
+        }
+
+        function setCurrency(curr) {
+            currentCurrency = curr;
+            const btnLkr = document.getElementById('btn-lkr');
+            const btnUsd = document.getElementById('btn-usd');
+            const btnLkrMobile = document.getElementById('btn-lkr-mobile');
+            const btnUsdMobile = document.getElementById('btn-usd-mobile');
+            if (btnLkr && btnUsd) {
+                if (curr === 'LKR') {
+                    btnLkr.className = 'px-3 py-1 rounded-full bg-gold text-forest font-bold transition';
+                    btnUsd.className = 'px-3 py-1 rounded-full text-white hover:text-gold transition';
+                } else {
+                    btnUsd.className = 'px-3 py-1 rounded-full bg-gold text-forest font-bold transition';
+                    btnLkr.className = 'px-3 py-1 rounded-full text-white hover:text-gold transition';
+                }
+            }
+            btnLkrMobile?.classList.toggle('is-active', curr === 'LKR');
+            btnUsdMobile?.classList.toggle('is-active', curr === 'USD');
+            renderRooms();
+            populateRoomSelect();
+            updateEstimate();
+            updateAvailability();
+        }
+
+        function renderReviews(reviews) {
+            const list = document.getElementById('reviewsList');
+            const averageEl = document.getElementById('reviewsAverage');
+            const starsEl = document.getElementById('reviewsSummaryStars');
+            const countEl = document.getElementById('reviewsCount');
+            const validRatings = reviews
+                .map(review => Number(review.rating))
+                .filter(rating => Number.isInteger(rating) && rating >= 1 && rating <= 5);
+
+            countEl.textContent = `${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}`;
+            if (validRatings.length > 0) {
+                const average = validRatings.reduce((sum, rating) => sum + rating, 0) / validRatings.length;
+                averageEl.textContent = average.toFixed(1);
+                starsEl.textContent = '★'.repeat(Math.round(average)) + '☆'.repeat(5 - Math.round(average));
+            } else {
+                averageEl.textContent = '—';
+                starsEl.textContent = '☆☆☆☆☆';
+            }
+
+            list.replaceChildren();
+            if (reviews.length === 0) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.className = 'reviews-empty';
+                emptyMessage.textContent = 'No customer reviews yet. Be the first to share your experience.';
+                list.append(emptyMessage);
+                return;
+            }
+
+            reviews.forEach(review => {
+                const rating = Number(review.rating);
+                const safeRating = Number.isInteger(rating) && rating >= 1 && rating <= 5 ? rating : 0;
+                const card = document.createElement('article');
+                card.className = 'review-card';
+
+                const stars = document.createElement('p');
+                stars.className = 'reviews-stars';
+                stars.setAttribute('aria-label', `${safeRating} out of 5 stars`);
+                stars.textContent = '★'.repeat(safeRating) + '☆'.repeat(5 - safeRating);
+
+                const name = document.createElement('h3');
+                name.className = 'review-card-name';
+                name.textContent = String(review.name || 'Guest');
+
+                const text = document.createElement('p');
+                text.className = 'review-card-text';
+                text.textContent = String(review.review_text || '');
+
+                card.append(stars, name, text);
+                list.append(card);
+            });
+        }
+
+        async function loadReviews() {
+            const list = document.getElementById('reviewsList');
+            const countEl = document.getElementById('reviewsCount');
+            const averageEl = document.getElementById('reviewsAverage');
+            const starsEl = document.getElementById('reviewsSummaryStars');
+            list.setAttribute('aria-busy', 'true');
+
+            try {
+                const response = await fetch(`${API_BASE}/reviews.php`, {
+                    headers: { Accept: 'application/json' }
+                });
+                const data = await response.json();
+                if (!response.ok || !Array.isArray(data.reviews)) {
+                    throw new Error(data.error || 'Review data could not be loaded.');
+                }
+                renderReviews(data.reviews);
+            } catch (error) {
+                console.error('Could not load customer reviews:', error);
+                countEl.textContent = 'Reviews unavailable';
+                averageEl.textContent = '—';
+                starsEl.textContent = '☆☆☆☆☆';
+                const errorMessage = document.createElement('p');
+                errorMessage.className = 'reviews-error';
+                errorMessage.textContent = 'Reviews could not be loaded right now. Please try again later.';
+                list.replaceChildren(errorMessage);
+            } finally {
+                list.setAttribute('aria-busy', 'false');
+            }
+        }
+
+        const feedbackForm = document.getElementById('feedbackForm');
+        const ratingPicker = feedbackForm?.querySelector('.rating-picker');
+        const ratingDescriptions = { 1: 'Poor', 2: 'Fair', 3: 'Good', 4: 'Very good', 5: 'Excellent' };
+        const ratingSelection = document.getElementById('ratingSelection');
+
+        function updateRatingStars(rating) {
+            ratingPicker?.querySelectorAll('label[data-value]').forEach(label => {
+                label.classList.toggle('is-active', Number(label.dataset.value) <= rating);
+            });
+        }
+
+        ratingPicker?.querySelectorAll('input[name="rating"]').forEach(input => {
+            input.addEventListener('change', () => {
+                const rating = Number(input.value);
+                updateRatingStars(rating);
+                ratingSelection.textContent = `${rating} ${rating === 1 ? 'star' : 'stars'} — ${ratingDescriptions[rating]}`;
+            });
+        });
+
+        ratingPicker?.addEventListener('pointerover', event => {
+            const label = event.target.closest('label[data-value]');
+            if (label) {
+                updateRatingStars(Number(label.dataset.value));
+            }
+        });
+
+        ratingPicker?.addEventListener('pointerleave', () => {
+            updateRatingStars(Number(ratingPicker.querySelector('input[name="rating"]:checked')?.value || 0));
+        });
+
+        feedbackForm?.addEventListener('reset', () => {
+            updateRatingStars(0);
+            ratingSelection.textContent = 'Select a star rating';
+        });
+
+        feedbackForm?.addEventListener('submit', async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const status = document.getElementById('feedbackStatus');
+            const selectedRating = form.querySelector('input[name="rating"]:checked');
+            const payload = {
+                name: document.getElementById('reviewerName').value.trim(),
+                rating: Number(selectedRating?.value || 0),
+                review: document.getElementById('reviewText').value.trim()
+            };
+
+            submitButton.disabled = true;
+            status.classList.remove('is-error');
+            status.textContent = 'Sending your feedback...';
+            try {
+                const response = await fetch(`${API_BASE}/reviews.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                    status.classList.add('is-error');
+                    status.textContent = data.error || 'Your feedback could not be sent. Please try again.';
+                    return;
+                }
+
+                form.reset();
+                status.textContent = data.message || 'Thank you! Your review is now visible.';
+                await loadReviews();
+            } catch (error) {
+                console.error('Could not submit customer feedback:', error);
+                status.classList.add('is-error');
+                status.textContent = 'Your feedback could not be sent. Please try again later.';
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        function selectRoom(roomId, shouldScroll = false) {
+            selectedCardId = Number(roomId);
+            document.querySelectorAll('.room-card').forEach(card => {
+                if (Number(card.dataset.roomId) === selectedCardId) {
+                    card.classList.add('selected-neon');
+                } else {
+                    card.classList.remove('selected-neon');
+                }
+            });
+
+            const roomSelect = document.getElementById('roomSelect');
+            if (roomSelect) {
+                roomSelect.value = String(selectedCardId);
+                updateEstimate();
+                updateAvailability();
+            }
+
+            if (shouldScroll) {
+                const bookEl = document.getElementById('book');
+                if (bookEl) bookEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function renderRooms() {
+            const container = document.getElementById('roomsContainer');
+            if (!container) return;
+            if (revealObserver) {
+                container.querySelectorAll('.room-card').forEach(card => revealObserver.unobserve(card));
+            }
+
+            container.innerHTML = roomsData.map(room => {
+                const isSelected = Number(room.id) === Number(selectedCardId);
+                const roomName = escapeHTML(room.name);
+                const roomDescription = escapeHTML(room.description);
+                return `
+                    <div
+                        data-room-id="${room.id}"
+                        onclick="selectRoom(${room.id}, false)"
+                        class="room-card reveal cursor-pointer bg-emeraldDark/90 rounded-3xl overflow-hidden border border-white/15 flex flex-col justify-between ${isSelected ? 'selected-neon' : ''}"
+                    >
+                        <div>
+                            <div class="h-56 overflow-hidden">
+                                <img
+                                    src="${normalizeImagePath(room.image_path)}"
+                                    alt="${roomName}"
+                                    class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                                >
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start gap-3">
+                                    <h3 class="font-serif text-2xl font-bold text-white">${roomName}</h3>
+                                    <span class="text-gold font-bold text-sm shrink-0">${formatMoney(room.price_per_night)}/night</span>
+                                </div>
+                                <p class="text-gray-300 text-xs mt-1">Up to ${room.max_guests} guests</p>
+                                <p class="text-gray-300 text-sm mt-3 leading-relaxed">${roomDescription}</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); selectRoom(${room.id}, true)"
+                                class="w-full py-2.5 rounded-full bg-gold text-forest font-bold text-xs uppercase tracking-wider hover:bg-goldLight transition"
+                            >
+                                ${isSelected ? 'Selected — Reserve Now' : 'Select & Book'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (revealObserver) {
+                container.querySelectorAll('.room-card').forEach(card => revealObserver.observe(card));
+            } else {
+                container.querySelectorAll('.room-card').forEach(card => card.classList.add('active'));
+            }
+        }
+
+        function populateRoomSelect() {
+            const select = document.getElementById('roomSelect');
+            if (!select) return;
+
+            const currentVal = select.value || (selectedCardId ? String(selectedCardId) : '');
+            select.innerHTML = '<option value="" class="text-gray-900">Choose a cabana or room</option>' +
+                roomsData.map(room => `
+                    <option value="${room.id}" class="text-gray-900">
+                        ${escapeHTML(room.name)} (${formatMoney(room.price_per_night)}/night)
+                    </option>
+                `).join('');
+
+            if (currentVal && roomsData.some(r => String(r.id) === String(currentVal))) {
+                select.value = String(currentVal);
+            } else if (roomsData.length > 0) {
+                select.value = String(roomsData[0].id);
+                selectedCardId = Number(roomsData[0].id);
+            }
+            updateGuestLimit();
+        }
+
+        function updateEstimate() {
+            const roomSelect = document.getElementById('roomSelect');
+            const checkInVal = document.getElementById('checkInInput')?.value;
+            const checkOutVal = document.getElementById('checkOutInput')?.value;
+            const nightsEl = document.getElementById('nightsCount');
+            const totalEl = document.getElementById('estimatedTotal');
+
+            const selectedRoom = roomsData.find(r => String(r.id) === String(roomSelect?.value));
+            let nights = 0;
+
+            if (checkInVal && checkOutVal) {
+                const start = new Date(checkInVal + 'T00:00:00');
+                const end = new Date(checkOutVal + 'T00:00:00');
+                const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+                if (diff > 0) nights = diff;
+            }
+
+            if (nightsEl) nightsEl.textContent = String(nights);
+            const totalLkr = selectedRoom ? nights * Number(selectedRoom.price_per_night) : 0;
+            if (totalEl) totalEl.textContent = formatMoney(totalLkr);
+        }
+
+        function updateGuestLimit() {
+            const roomSelect = document.getElementById('roomSelect');
+            const guestsInput = document.getElementById('guestsInput');
+            if (!roomSelect || !guestsInput) return;
+
+            const selectedRoom = roomsData.find(r => String(r.id) === String(roomSelect.value));
+            if (!selectedRoom) return;
+            guestsInput.max = String(selectedRoom.max_guests);
+            if (Number(guestsInput.value) > Number(selectedRoom.max_guests)) {
+                guestsInput.value = String(selectedRoom.max_guests);
+            }
+        }
+
+        let availabilityRequest = 0;
+
+        async function updateAvailability() {
+            const roomSelect = document.getElementById('roomSelect');
+            const checkInInput = document.getElementById('checkInInput');
+            const checkOutInput = document.getElementById('checkOutInput');
+            const statusEl = document.getElementById('availabilityStatus');
+            const submitBtn = document.getElementById('submitBookingBtn');
+            if (!roomSelect || !checkInInput || !checkOutInput || !statusEl || !submitBtn) return;
+
+            const roomId = roomSelect.value;
+            const checkIn = checkInInput.value;
+            const checkOut = checkOutInput.value;
+            statusEl.dataset.available = 'false';
+            document.getElementById('bookingResult')?.classList.add('hidden');
+            if (!roomId || !checkIn || !checkOut) {
+                statusEl.classList.add('hidden');
+                submitBtn.disabled = false;
+                return;
+            }
+
+            const requestId = ++availabilityRequest;
+            submitBtn.disabled = true;
+            statusEl.className = 'md:col-span-2 rounded-xl border border-white/15 bg-black/20 px-4 py-3 text-sm text-gray-300';
+            statusEl.textContent = 'Checking live availability...';
+
+            try {
+                const params = new URLSearchParams({
+                    action: 'availability',
+                    room_id: roomId,
+                    check_in: checkIn,
+                    check_out: checkOut
+                });
+                const res = await fetch(`${API_BASE}/bookings.php?${params.toString()}`);
+                const data = await res.json();
+                if (requestId !== availabilityRequest) return;
+
+                if (!res.ok) {
+                    statusEl.className = 'md:col-span-2 rounded-xl border border-red-400/40 bg-red-950/50 px-4 py-3 text-sm text-red-200';
+                    statusEl.textContent = data.error || 'Could not check availability.';
+                    return;
+                }
+
+                if (data.available) {
+                    statusEl.dataset.available = 'true';
+                    submitBtn.disabled = false;
+                    statusEl.className = 'md:col-span-2 rounded-xl border border-emerald-400/40 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-200';
+                    statusEl.textContent = 'Available for your selected dates.';
+                } else {
+                    statusEl.className = 'md:col-span-2 rounded-xl border border-amber-400/40 bg-amber-950/50 px-4 py-3 text-sm text-amber-200';
+                    statusEl.textContent = 'Already reserved for these dates. Please choose different dates or room.';
+                }
+            } catch (_) {
+                if (requestId !== availabilityRequest) return;
+                statusEl.className = 'md:col-span-2 rounded-xl border border-red-400/40 bg-red-950/50 px-4 py-3 text-sm text-red-200';
+                statusEl.textContent = 'Could not check live availability.';
+            }
+        }
+
+        async function loadRooms() {
+            try {
+                const res = await fetch(`${API_BASE}/bookings.php?action=rooms`);
+                const data = await res.json();
+                if (res.ok && Array.isArray(data.rooms) && data.rooms.length > 0) {
+                    roomsData = data.rooms;
+                } else {
+                    roomsData = FALLBACK_ROOMS;
+                }
+            } catch (_) {
+                roomsData = FALLBACK_ROOMS;
+            }
+            if (!selectedCardId && roomsData.length > 0) {
+                selectedCardId = Number(roomsData[0].id);
+            }
+            renderRooms();
+            populateRoomSelect();
+            updateEstimate();
+            updateAvailability();
+        }
+
+        function initDefaultDates() {
+            const checkInInput = document.getElementById('checkInInput');
+            const checkOutInput = document.getElementById('checkOutInput');
+            if (!checkInInput || !checkOutInput) return;
+
+            const formatLocalDate = date => {
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            };
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            const dayAfterTomorrow = new Date(tomorrow);
+            dayAfterTomorrow.setDate(tomorrow.getDate() + 1);
+
+            checkInInput.min = formatLocalDate(today);
+            checkOutInput.min = formatLocalDate(dayAfterTomorrow);
+            if (!checkInInput.value) checkInInput.value = formatLocalDate(tomorrow);
+            if (!checkOutInput.value) checkOutInput.value = formatLocalDate(dayAfterTomorrow);
+        }
+
+        document.getElementById('bookingForm')?.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const resultBox = document.getElementById('bookingResult');
+            const submitBtn = document.getElementById('submitBookingBtn');
+            if (document.getElementById('availabilityStatus')?.dataset.available !== 'true') {
+                if (resultBox) {
+                    resultBox.className = 'mt-6 p-5 rounded-2xl bg-amber-950/70 border border-amber-400/50 text-amber-200 text-sm';
+                    resultBox.textContent = 'Please choose dates that are currently available before booking.';
+                    resultBox.classList.remove('hidden');
+                }
+                return;
+            }
+
+            const payload = {
+                room_id: Number(document.getElementById('roomSelect')?.value || 0),
+                guests: Number(document.getElementById('guestsInput')?.value || 1),
+                check_in: document.getElementById('checkInInput')?.value || '',
+                check_out: document.getElementById('checkOutInput')?.value || '',
+                guest_name: document.getElementById('guestName')?.value.trim() || '',
+                guest_phone: document.getElementById('guestPhone')?.value.trim() || '',
+                guest_email: document.getElementById('guestEmail')?.value.trim() || '',
+                notes: document.getElementById('notesInput')?.value.trim() || ''
+            };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Saving...';
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/bookings.php?action=create`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const rawText = await res.text();
+                let data = null;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (_) {
+                    data = null;
+                }
+
+                if (!resultBox) return;
+                resultBox.classList.remove('hidden');
+
+                if (!res.ok) {
+                    const msg = escapeHTML(data?.error || `Booking failed (HTTP ${res.status}).`);
+                    resultBox.className = 'mt-6 p-5 rounded-2xl bg-red-950/70 border border-red-400/50 text-red-200 text-sm';
+                    resultBox.innerHTML = `<strong>Error:</strong> ${msg}`;
+                    return;
+                }
+
+                const b = data.booking || {};
+                const emailMessage = data.email_sent === true
+                    ? `Booking reference sent to ${escapeHTML(b.guest_email || 'your email')}.`
+                    : data.email_sent === false
+                        ? `We could not send the email to ${escapeHTML(b.guest_email || 'your email')}. Please save your booking code and contact us.`
+                        : 'No email address was provided.';
+                const emailMessageClass = data.email_sent === false ? 'email-warning' : data.email_sent === true ? 'email-sent' : 'email-info';
+                resultBox.className = 'booking-result-success mt-6 p-5 rounded-2xl text-sm';
+                resultBox.innerHTML = `
+                    <div class="booking-result-heading">
+                        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                        <div>
+                            <h3>Booking successfully received</h3>
+                            <p>Your request is saved and is awaiting property confirmation.</p>
+                        </div>
+                    </div>
+                    <div class="booking-result-grid">
+                        <div class="booking-reference"><span>Booking reference</span><strong>${escapeHTML(b.booking_code || '')}</strong></div>
+                        <div class="booking-status"><span>Reservation status</span><strong>${escapeHTML(b.status || 'Pending')}</strong></div>
+                        <div><span>Room</span><strong>${escapeHTML(b.room_name || '')}</strong></div>
+                        <div><span>Guest</span><strong>${escapeHTML(b.guest_name || '')}</strong></div>
+                        <div><span>Phone / WhatsApp</span><strong>${escapeHTML(b.guest_phone || '')}</strong></div>
+                        ${b.guest_email ? `<div><span>Email</span><strong>${escapeHTML(b.guest_email)}</strong></div>` : ''}
+                        <div><span>Check-in</span><strong>${escapeHTML(b.check_in || '')}</strong></div>
+                        <div><span>Check-out</span><strong>${escapeHTML(b.check_out || '')}</strong></div>
+                        <div><span>Guests / nights</span><strong>${escapeHTML(b.guests || 0)} guests · ${escapeHTML(b.nights || 0)} nights</strong></div>
+                        <div class="booking-total"><span>Total</span><strong>LKR ${Number(b.total_price || 0).toLocaleString()}</strong></div>
+                        ${b.notes ? `<div class="booking-full-width"><span>Special requests</span><strong>${escapeHTML(b.notes)}</strong></div>` : ''}
+                    </div>
+                    <p class="booking-email-feedback ${emailMessageClass}">${emailMessage}</p>
+                `;
+            } catch (err) {
+                if (resultBox) {
+                    resultBox.classList.remove('hidden');
+                    resultBox.className = 'mt-6 p-5 rounded-2xl bg-red-950/70 border border-red-400/50 text-red-200 text-sm';
+                    resultBox.textContent = `Network error: ${err.message || 'Could not reach server.'}`;
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Confirm Booking';
+                }
+            }
+        });
+
+        document.getElementById('roomSelect')?.addEventListener('change', (e) => {
+            if (e.target.value) selectRoom(Number(e.target.value), false);
+            updateEstimate();
+            updateGuestLimit();
+            updateAvailability();
+        });
+        document.getElementById('checkInInput')?.addEventListener('change', () => {
+            const checkInInput = document.getElementById('checkInInput');
+            const checkOutInput = document.getElementById('checkOutInput');
+            if (checkInInput?.value && checkOutInput) {
+                const earliestCheckout = new Date(checkInInput.value + 'T00:00:00');
+                earliestCheckout.setDate(earliestCheckout.getDate() + 1);
+                const minCheckout = [
+                    earliestCheckout.getFullYear(),
+                    String(earliestCheckout.getMonth() + 1).padStart(2, '0'),
+                    String(earliestCheckout.getDate()).padStart(2, '0')
+                ].join('-');
+                checkOutInput.min = minCheckout;
+                if (!checkOutInput.value || checkOutInput.value < minCheckout) {
+                    checkOutInput.value = minCheckout;
+                }
+            }
+            updateEstimate();
+            updateAvailability();
+        });
+        document.getElementById('checkOutInput')?.addEventListener('change', () => {
+            updateEstimate();
+            updateAvailability();
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (!nav) return;
+            if (window.scrollY > 50) {
+                nav.classList.add('glass', 'shadow-lg');
+            } else {
+                nav.classList.remove('glass', 'shadow-lg');
+            }
+        }, { passive: true });
+
+        const galleryDialog = document.getElementById('galleryLightbox');
+        const galleryDialogImage = document.getElementById('galleryLightboxImage');
+        const galleryDialogTitle = document.getElementById('galleryLightboxTitle');
+        const galleryDialogDescription = document.getElementById('galleryLightboxDescription');
+        const galleryDialogClose = document.getElementById('galleryLightboxClose');
+        const galleryGrid = document.querySelector('#gallery .gallery-grid');
+        let lastFocusedGalleryCard = null;
+
+        function openGalleryImage(card) {
+            const image = card.querySelector('img');
+            const title = card.querySelector('.font-serif')?.textContent.trim() || image.alt;
+            const description = card.querySelector('.text-xs')?.textContent.trim() || '';
+
+            lastFocusedGalleryCard = card;
+            galleryDialogImage.src = image.currentSrc || image.src;
+            galleryDialogImage.alt = image.alt;
+            galleryDialogTitle.textContent = title;
+            galleryDialogDescription.textContent = description;
+            galleryDialog.showModal();
+            galleryDialogClose.focus();
+        }
+
+        function prepareGalleryCard(card) {
+            const title = card.querySelector('.font-serif')?.textContent.trim() || 'Gallery image';
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('aria-haspopup', 'dialog');
+            card.setAttribute('aria-label', `View ${title}`);
+        }
+
+        galleryGrid.querySelectorAll('.gallery-card').forEach(prepareGalleryCard);
+        galleryGrid.addEventListener('click', event => {
+            const card = event.target.closest('.gallery-card');
+            if (card && galleryGrid.contains(card)) openGalleryImage(card);
+        });
+        galleryGrid.addEventListener('keydown', event => {
+            const card = event.target.closest('.gallery-card');
+            if (card && galleryGrid.contains(card) && (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault();
+                openGalleryImage(card);
+            }
+        });
+
+        async function loadAdditionalGalleryImages() {
+            try {
+                const res = await fetch(`${API_BASE}/gallery.php`, { cache: 'no-store' });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Could not load additional gallery images.');
+                if (!Array.isArray(data.images)) throw new Error('The server returned an invalid gallery list.');
+
+                data.images.forEach(image => {
+                    if (!image || typeof image.image_url !== 'string' || typeof image.title !== 'string') return;
+                    const imageUrl = new URL(image.image_url, window.location.href);
+                    if (!['http:', 'https:'].includes(imageUrl.protocol)) return;
+
+                    const card = document.createElement('div');
+                    card.className = 'gallery-card group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden shadow-md border border-forest/10';
+                    card.dataset.adminGalleryImage = 'true';
+                    card.innerHTML = `
+                        <img src="${escapeHTML(imageUrl.href)}" alt="${escapeHTML(image.title)}" loading="lazy"
+                            class="w-full h-72 object-cover group-hover:scale-105 transition duration-500">
+                        <div class="p-4">
+                            <p class="font-serif text-xl font-bold text-forest">${escapeHTML(image.title)}</p>
+                            <p class="text-xs text-gray-500 mt-0.5">${escapeHTML(image.description || '')}</p>
+                        </div>`;
+                    prepareGalleryCard(card);
+                    galleryGrid.append(card);
+                });
+            } catch (error) {
+                console.error('Could not load additional gallery images:', error);
+            }
+        }
+
+        galleryDialogClose.addEventListener('click', () => galleryDialog.close());
+        galleryDialog.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                galleryDialog.close();
+            }
+        });
+        galleryDialog.addEventListener('click', event => {
+            if (event.target === galleryDialog) galleryDialog.close();
+        });
+        galleryDialog.addEventListener('close', () => lastFocusedGalleryCard?.focus());
+
+        initDefaultDates();
+        loadRooms();
+        loadReviews();
+        loadAdditionalGalleryImages();
+
+        const revealItems = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            document.body.classList.add('motion-ready');
+            revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+            revealItems.forEach(item => revealObserver.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add('active'));
+        }
+
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
